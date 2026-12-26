@@ -4,7 +4,7 @@ title: Privacy Policy
 
 # Privacy Policy for Cartridge
 
-**Last updated: 6 May 2026**
+**Last updated: 26 December 2026**
 
 Thank you for using Cartridge. This privacy policy explains what data the app handles, where it goes, and what control you have over it.
 
@@ -37,6 +37,7 @@ Cartridge lets you browse and play music stored on your own Synology Network Att
 When you use Cartridge, the app sends the following to your own Synology NAS:
 
 - Your login credentials (username, password, optional 2FA code) to authenticate
+- A name for this device and, if your account uses two-factor authentication, a token your NAS gave it, so that you don't have to enter a code every time
 - API requests to browse your music library
 - Requests to stream or download audio files and cover art
 
@@ -47,7 +48,7 @@ This traffic goes directly between your device and your NAS. It does not pass th
 Cartridge does not collect, store, or transmit any of the following:
 
 - Your name, email address, phone number, or location
-- Advertising identifiers (IDFA) or device identifiers
+- Advertising identifiers (IDFA), or device identifiers other than the device name sent to your own NAS
 - Analytics or usage telemetry
 - Crash reports (no third-party crash reporting SDK is integrated)
 - Any contact information
@@ -70,6 +71,7 @@ The only external services Cartridge communicates with are:
 3. **DNS resolution**: Via iOS system services.
 4. **Synology QuickConnect** (optional): Relay connections through Synology's own QuickConnect infrastructure when a direct connection is not possible. Subject to [Synology's privacy policy](https://www.synology.com/en-global/company/legal/privacy).
 5. **Spotify** (optional, advanced): If you enable Spotify integration in Settings, Cartridge can add tracks from your NAS to your Spotify Liked Songs or a playlist you choose. To use this feature you create your own free Spotify Developer App, paste its clientId into Cartridge's Settings, and authenticate via the standard Spotify OAuth flow. **As of 9 March 2026, Spotify requires you to have an active Spotify Premium subscription to use this feature, and limits each developer to one App with up to five authorised users — this is a Spotify policy that Cartridge cannot work around.** Track title and artist are sent to Spotify's catalog to find a match. Your Spotify access tokens are stored in the iOS Keychain on your device only and never sent to the developer. The clientId you paste is stored in the app's local preferences. Subject to [Spotify's privacy policy](https://www.spotify.com/legal/privacy-policy/).
+6. **Internet radio directory** ([Radio Browser](https://www.radio-browser.info)): Used when you search for radio stations, and to look up the details and logos of the stations in your list. Only your search words, or a station's address or its ID in that directory, are sent. Playing a station connects to that station's own server, and its logo can come from the station's website.
 
 Cartridge contains no third-party tracking, analytics, or advertising SDKs.
 
