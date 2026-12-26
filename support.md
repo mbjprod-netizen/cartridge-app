@@ -30,8 +30,8 @@ Cartridge is **not** made by or affiliated with Synology Inc. It is an independe
 
 ### What do I need to use Cartridge?
 
-- An iPhone or iPad running iOS 18 or later
-- A Synology NAS running DSM 6 or later, with the **Audio Station** package installed (only tested with DSM 6)
+- An iPhone or iPad running iOS 17.5 or later
+- A Synology NAS running DSM 6 or later, with the **Audio Station** package installed (tested with DSM 7.2)
 - A Synology account on the NAS with permission to access Audio Station
 - Your music library organized in Audio Station
 
@@ -39,11 +39,24 @@ Cartridge is **not** made by or affiliated with Synology Inc. It is an independe
 
 On first launch, tap **Connect to Server** and enter:
 
-- **Address**: Your QuickConnect ID, your DDNS hostname, or your NAS's IP address (with port if needed)
+- **Address**: Your QuickConnect ID, your DDNS hostname (e.g. `yourname.synology.me`), or your NAS's local IP address (e.g. `192.168.1.100`), with a port if needed
 - **Username** and **Password** for your Synology account
-- **2FA code** if your account has two-factor authentication enabled
+- **2FA code** if your account has two-factor authentication enabled. You enter it once: Cartridge asks your NAS
+  to remember this device (DSM lists it among your account's trusted devices as "Cartridge (iPhone 3F2A)", with four
+  characters of its own for every installation), so later
+  sign-ins — including the automatic ones when your network changes — need no code. If your NAS administrator
+  requires two-factor authentication but your account hasn't set it up yet, Cartridge says so (versions before 1.4.0
+  show "Server error (code: 406)"): sign in to DSM in a web browser once to set it up, then sign in to Cartridge again
 
 The app will try to reach your NAS via the fastest available path: local IP, QuickConnect, DDNS, or QuickConnect relay.
+
+### Can I connect using my public IP address?
+
+Not reliably. If your NAS has a TLS certificate (for example, a Let's Encrypt certificate from Synology DDNS), that certificate is issued for your hostname (e.g. `yourname.synology.me`), not for your IP address. Modern iOS enforces strict certificate validation, and a certificate issued for a hostname is not valid for a raw IP address — so a direct public-IP connection will fail with a TLS trust error.
+
+**Use your DDNS hostname instead.** If you have Synology DDNS configured, enter the hostname (e.g. `yourname.synology.me`) in the address field. The app will connect correctly and, as a bonus, gets full AirPlay support.
+
+Local IP addresses on your own Wi-Fi network work fine — they use HTTP and don't involve certificate validation.
 
 ### Does Cartridge work over the internet?
 
@@ -67,6 +80,29 @@ Yes. Cartridge supports AirPlay 2 to any compatible receiver. When your NAS uses
 
 For DSD files, audio streams to AirPlay receivers as decoded PCM frames. Some AirPlay-specific features (lock-screen art, full-screen receiver UI) are not available for DSD due to iOS limitations on audio engine-based playback.
 
+### Cartridge finds no speakers to cast to. What can I do?
+
+Casting goes through your NAS, so check the NAS first:
+
+- If **Settings → Casting** says your NAS couldn't list speakers, restart Audio Station: in DSM, open **Package Center → Audio Station**, choose **Stop**, then **Run**.
+- If the list is simply empty, check that your account is allowed to play to speakers: in Audio Station, open **Settings → Privileges** and look at **USB/DLNA Renderer**.
+- Your iPhone or iPad must be on the same network as your NAS and the speaker.
+
+### I changed an album cover on my NAS, but Cartridge shows the old one
+
+Cartridge keeps every cover it has loaded. Go to **Settings → Cache → Clear Cache**; the covers then load again.
+
+### Music pauses in the car or far from my router
+
+At the edge of your Wi-Fi's range the phone stays connected, but the signal can be too weak for lossless files. Go to
+**Settings → Transcoding** and set **Transcoding** to **On**: your NAS then sends songs as MP3, at the quality you choose
+there. Switching Wi-Fi off for the drive helps too.
+
+### Why is the Download button greyed out?
+
+Cartridge downloads only over Wi-Fi unless you change that. To download over mobile data too, go to
+**Settings → Downloading** and switch **WiFi Only** off.
+
 ### Does Cartridge collect my data?
 
 No. Cartridge does not collect, transmit, or share any personal data with the developer or any third party. All data stays on your device and on your own NAS. See the [Privacy Policy](./privacy.html) for details.
@@ -82,7 +118,7 @@ Cartridge is a pure playback app. It does not have social features, user account
 ## Known limitations
 
 - Apple TV AirPlay transport controls (next/previous track) may not work in all configurations
-- Only tested on DSM 6
+- Tested on DSM 7.2; other DSM versions should work but haven't been tested
 - Subsonic protocol is not supported — Cartridge only talks to the native Synology Audio Station API
 - Multichannel DSD may not deliver Spatial Audio to AirPods Pro nor multichannel to AppleTV (iOS limitation on audio-engine playback chosen for DSD to PCM conversion)
 
